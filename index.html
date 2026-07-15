@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pulsómetro de mi Corazón</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Pulsómetro · Corazón</title>
     <style>
-        /* Reset y Estilos Base */
+        /* ----- reset & base ----- */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,30 +13,29 @@
         }
 
         body {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #0a0a0a;
+            background: #0a0a0a;
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            overflow: hidden;
+            padding: 12px;
+            margin: 0;
             user-select: none;
         }
 
         .pantalla-marco {
-            width: 1024px;
-            height: 680px;
+            width: 100%;
+            max-width: 1024px;
             background: #000;
-            border: 14px solid #2a2a2d;
-            border-radius: 40px;
-            box-shadow: 
-                0 0 0 4px #1a1a1c,
-                0 30px 70px rgba(0,0,0,0.9),
-                inset 0 0 30px rgba(255,255,255,0.08);
-            padding: 25px;
+            border: 10px solid #2a2a2d;
+            border-radius: 32px;
+            box-shadow: 0 0 0 4px #1a1a1c, 0 30px 70px rgba(0,0,0,0.9), inset 0 0 30px rgba(255,255,255,0.06);
+            padding: 16px;
             display: flex;
             flex-direction: column;
             position: relative;
+            transition: all 0.2s;
         }
 
         .pantalla-contenido {
@@ -47,23 +46,18 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transition: all 0.8s ease;
+            min-height: 520px;
+            transition: all 0.3s ease;
         }
 
-        /* ========================================== */
-        /* FONDOS */
-        /* ========================================== */
+        /* ----- fondos ----- */
         .fondo-morado {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
             background: #1a0a2e;
             animation: moradoDinamico 4s ease-in-out infinite alternate;
         }
-
         @keyframes moradoDinamico {
             0% { background: #1a0a2e; }
             25% { background: #2d1b4e; }
@@ -74,25 +68,20 @@
 
         .fondo-lluvia {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
             background: #0a0a1a;
             overflow: hidden;
         }
-
         .corazon-lluvia {
             position: absolute;
-            font-size: 24px;
+            font-size: 22px;
             opacity: 0.6;
             animation: caerCorazon 3s linear infinite;
             pointer-events: none;
             color: #ff2244;
             text-shadow: 0 0 20px rgba(255, 34, 68, 0.3);
         }
-
         .direccion-izquierda .corazon-lluvia { animation: caerIzquierda 3s linear infinite; }
         .direccion-derecha .corazon-lluvia { animation: caerDerecha 3s linear infinite; }
         .direccion-frente .corazon-lluvia { animation: caerFrente 3s linear infinite; }
@@ -103,21 +92,18 @@
             90% { opacity: 0.7; }
             100% { transform: translateY(calc(100vh + 100px)) rotate(720deg) scale(1); opacity: 0; }
         }
-
         @keyframes caerIzquierda {
             0% { transform: translate(0, -100px) rotate(0deg); opacity: 0; }
             10% { opacity: 0.7; }
             90% { opacity: 0.7; }
             100% { transform: translate(-200px, calc(100vh + 100px)) rotate(-360deg); opacity: 0; }
         }
-
         @keyframes caerDerecha {
             0% { transform: translate(0, -100px) rotate(0deg); opacity: 0; }
             10% { opacity: 0.7; }
             90% { opacity: 0.7; }
             100% { transform: translate(200px, calc(100vh + 100px)) rotate(360deg); opacity: 0; }
         }
-
         @keyframes caerFrente {
             0% { transform: translateY(-100px) scale(0.3) rotate(0deg); opacity: 0; }
             10% { opacity: 0.8; transform: translateY(10px) scale(1) rotate(0deg); }
@@ -125,97 +111,90 @@
             100% { transform: translateY(calc(100vh + 100px)) scale(0.5) rotate(360deg); opacity: 0; }
         }
 
-        .btn-direccion {
-            position: absolute;
-            bottom: 100px;
-            left: 40px;
-            z-index: 30;
-            background: rgba(255, 68, 85, 0.2);
-            border: 1px solid rgba(255, 68, 85, 0.4);
-            color: #ff6b7a;
-            padding: 8px 16px;
-            border-radius: 25px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            pointer-events: all !important;
-            display: none;
-            text-shadow: 0 0 10px rgba(255, 68, 85, 0.2);
-            backdrop-filter: blur(4px);
-        }
-
-        .btn-direccion.visible { display: block; }
-        .btn-direccion:hover {
-            background: rgba(255, 68, 85, 0.35);
-            border-color: #ff4455;
-            box-shadow: 0 0 25px rgba(255, 68, 85, 0.2);
-        }
-        .btn-direccion .icono-dir { margin-right: 6px; }
-
         .fondo-azul {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
             background: linear-gradient(180deg, #0a1628, #1a3a5c, #2a5a7a, #1a3a5c, #0a1628);
             background-size: 100% 500%;
             animation: azulCielo 8s ease-in-out infinite alternate;
             overflow: hidden;
         }
-
         @keyframes azulCielo {
             0% { background-position: 0% 0%; }
             50% { background-position: 0% 50%; }
             100% { background-position: 0% 100%; }
         }
-
         .nube {
             position: absolute;
-            color: rgba(255, 255, 255, 0.12);
-            font-size: 60px;
+            color: rgba(255,255,255,0.10);
+            font-size: 50px;
             pointer-events: none;
             animation: nubeFlotante 20s ease-in-out infinite alternate;
         }
-
-        .nube:nth-child(1) { top: 10%; left: -10%; animation-duration: 25s; font-size: 80px; }
-        .nube:nth-child(2) { top: 30%; right: -10%; animation-duration: 30s; animation-delay: 2s; font-size: 60px; }
-        .nube:nth-child(3) { top: 55%; left: -5%; animation-duration: 22s; animation-delay: 4s; font-size: 50px; }
-        .nube:nth-child(4) { top: 75%; right: -5%; animation-duration: 28s; animation-delay: 1s; font-size: 70px; }
-        .nube:nth-child(5) { top: 15%; left: 30%; animation-duration: 35s; animation-delay: 3s; font-size: 40px; }
-
+        .nube:nth-child(1) { top: 10%; left: -10%; animation-duration: 25s; font-size: 70px; }
+        .nube:nth-child(2) { top: 30%; right: -10%; animation-duration: 30s; animation-delay: 2s; font-size: 50px; }
+        .nube:nth-child(3) { top: 55%; left: -5%; animation-duration: 22s; animation-delay: 4s; font-size: 40px; }
+        .nube:nth-child(4) { top: 75%; right: -5%; animation-duration: 28s; animation-delay: 1s; font-size: 60px; }
+        .nube:nth-child(5) { top: 15%; left: 30%; animation-duration: 35s; animation-delay: 3s; font-size: 30px; }
         @keyframes nubeFlotante {
             0% { transform: translateX(0) scale(1); opacity: 0.3; }
             50% { opacity: 0.8; }
             100% { transform: translateX(150px) scale(1.2); opacity: 0.3; }
         }
-
         .estrella {
             position: absolute;
-            color: rgba(255, 255, 255, 0.25);
-            font-size: 18px;
+            color: rgba(255,255,255,0.2);
+            font-size: 16px;
             pointer-events: none;
             animation: titilar 3s ease-in-out infinite alternate;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
         }
-
         .estrella:nth-child(6) { top: 8%; left: 15%; animation-delay: 0s; }
         .estrella:nth-child(7) { top: 20%; right: 25%; animation-delay: 0.5s; }
         .estrella:nth-child(8) { top: 45%; left: 10%; animation-delay: 1s; }
         .estrella:nth-child(9) { top: 60%; right: 15%; animation-delay: 1.5s; }
         .estrella:nth-child(10) { top: 80%; left: 20%; animation-delay: 2s; }
-
         @keyframes titilar {
             0% { opacity: 0.1; transform: scale(0.8); }
             100% { opacity: 0.6; transform: scale(1.3); }
         }
 
-        /* ========================================== */
-        /* CONTENIDO PRINCIPAL */
-        /* ========================================== */
+        /* ----- ocultar/mostrar fondos por estado ----- */
+        .fondo-morado, .fondo-lluvia, .fondo-azul { display: none; }
+        .pantalla-contenido.reposo .fondo-morado { display: block; }
+        .pantalla-contenido.ejercicio .fondo-lluvia { display: block; }
+        .pantalla-contenido.recuperacion .fondo-azul { display: block; }
+        .pantalla-contenido.ejercicio .btn-direccion { display: block; }
+
+        .btn-direccion {
+            position: absolute;
+            bottom: 90px;
+            left: 20px;
+            z-index: 30;
+            background: rgba(255,68,85,0.2);
+            border: 1px solid rgba(255,68,85,0.4);
+            color: #ff6b7a;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            pointer-events: all !important;
+            backdrop-filter: blur(4px);
+            display: none;
+            text-shadow: 0 0 10px rgba(255,68,85,0.2);
+        }
+        .btn-direccion:hover {
+            background: rgba(255,68,85,0.35);
+            border-color: #ff4455;
+            box-shadow: 0 0 25px rgba(255,68,85,0.2);
+        }
+        .btn-direccion .icono-dir { margin-right: 6px; }
+
+        /* ----- contenido principal ----- */
         .contenido-principal {
             position: relative;
             z-index: 10;
@@ -223,253 +202,245 @@
             flex-direction: column;
             flex: 1;
             pointer-events: none;
+            padding: 8px 12px 8px 12px;
         }
 
         .header {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 12px 30px 4px 30px;
+            padding: 4px 0 2px 0;
             z-index: 10;
             gap: 2px;
             pointer-events: none;
         }
-
         .titulo-principal {
             color: #ff6b7a;
-            font-size: 20px;
-            letter-spacing: 4px;
+            font-size: clamp(16px, 4.5vw, 22px);
+            letter-spacing: 2px;
             font-weight: 800;
-            text-shadow: 
-                0 0 25px rgba(255, 68, 85, 0.35),
-                0 0 50px rgba(255, 68, 85, 0.15),
-                0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 25px rgba(255,68,85,0.35), 0 0 50px rgba(255,68,85,0.15), 0 2px 4px rgba(0,0,0,0.7);
             background: linear-gradient(90deg, #ff2244, #ff6b7a, #ff2244);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: brilloTitulo 4s linear infinite;
+            text-align: center;
         }
-
         @keyframes brilloTitulo {
             0% { background-position: 0% center; }
             100% { background-position: 200% center; }
         }
-
         .estado-header {
             color: #ff8899;
-            font-size: 15px;
+            font-size: clamp(12px, 2.8vw, 16px);
             font-weight: 700;
-            letter-spacing: 1px;
-            text-shadow: 
-                0 0 20px rgba(255, 68, 85, 0.3),
-                0 2px 4px rgba(0, 0, 0, 0.7);
-            transition: color 0.4s ease;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 20px rgba(255,68,85,0.3), 0 2px 4px rgba(0,0,0,0.7);
             text-align: center;
             pointer-events: none;
+            padding: 0 6px;
         }
 
         .panel-central {
             flex: 1;
             display: flex;
-            padding: 5px 40px;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px 6px 6px 6px;
             position: relative;
             pointer-events: none;
         }
 
+        /* ---- columna datos (top en móvil) ---- */
         .columna-datos {
-            width: 420px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            padding-top: 10px;
+            padding: 2px 0;
             z-index: 10;
             pointer-events: none;
+            width: 100%;
         }
-
         .label-frecuencia {
             color: #ff6b7a;
-            font-size: 13px;
-            letter-spacing: 2px;
+            font-size: clamp(11px, 2.2vw, 14px);
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             font-weight: 700;
-            text-shadow: 
-                0 0 20px rgba(255, 68, 85, 0.25),
-                0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 20px rgba(255,68,85,0.25), 0 2px 4px rgba(0,0,0,0.7);
             pointer-events: none;
         }
-
         .valor-bpm {
             display: flex;
             align-items: baseline;
-            margin: 2px 0;
+            gap: 6px;
             pointer-events: none;
+            flex-wrap: wrap;
         }
-
         .numero-bpm {
             color: #ff2244;
-            font-size: 100px;
+            font-size: clamp(56px, 14vw, 100px);
             font-weight: 900;
             line-height: 1;
             font-family: Arial, sans-serif;
-            text-shadow: 
-                0 0 35px rgba(255, 34, 68, 0.5),
-                0 0 70px rgba(255, 34, 68, 0.2),
-                0 3px 6px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 35px rgba(255,34,68,0.5), 0 0 70px rgba(255,34,68,0.2), 0 3px 6px rgba(0,0,0,0.8);
             transition: color 0.4s ease;
             pointer-events: none;
         }
-
         .pantalla-contenido.ejercicio .numero-bpm {
             color: #ff6b00;
-            text-shadow: 
-                0 0 40px rgba(255, 100, 0, 0.5),
-                0 0 80px rgba(255, 100, 0, 0.2),
-                0 3px 6px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 40px rgba(255,100,0,0.5), 0 0 80px rgba(255,100,0,0.2), 0 3px 6px rgba(0,0,0,0.8);
             animation: palpitarFuerte 0.8s ease-in-out infinite;
         }
-
         @keyframes palpitarFuerte {
-            0%, 100% { transform: scale(1); }
+            0%,100% { transform: scale(1); }
             50% { transform: scale(1.04); }
         }
-
         .pantalla-contenido.recuperacion .numero-bpm {
             color: #ff6b9d;
-            text-shadow: 
-                0 0 35px rgba(255, 68, 85, 0.4),
-                0 0 70px rgba(255, 68, 85, 0.2),
-                0 3px 6px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 35px rgba(255,68,85,0.4), 0 0 70px rgba(255,68,85,0.2), 0 3px 6px rgba(0,0,0,0.8);
         }
-
         .unidad-bpm {
             color: #ff6b7a;
-            font-size: 20px;
+            font-size: clamp(16px, 3.5vw, 22px);
             font-weight: 800;
-            margin-left: 12px;
             letter-spacing: 1px;
             transition: color 0.4s ease;
             pointer-events: none;
-            text-shadow: 
-                0 0 20px rgba(255, 68, 85, 0.25),
-                0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 20px rgba(255,68,85,0.25), 0 2px 4px rgba(0,0,0,0.7);
         }
-
         .pantalla-contenido.ejercicio .unidad-bpm {
             color: #ff8800;
-            text-shadow: 0 0 25px rgba(255, 136, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 25px rgba(255,136,0,0.3), 0 2px 4px rgba(0,0,0,0.7);
         }
-
         .pantalla-contenido.recuperacion .unidad-bpm {
             color: #ff6b9d;
-            text-shadow: 0 0 25px rgba(255, 68, 85, 0.25), 0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 25px rgba(255,68,85,0.25), 0 2px 4px rgba(0,0,0,0.7);
         }
 
         .estado-salud {
             color: #ff4455;
-            font-size: 15px;
+            font-size: clamp(12px, 2.5vw, 16px);
             font-weight: 700;
             display: flex;
             align-items: center;
             gap: 8px;
             letter-spacing: 0.5px;
-            margin-top: 2px;
-            margin-bottom: 8px;
+            margin: 2px 0 4px 0;
             transition: color 0.4s ease;
-            text-shadow: 
-                0 0 20px rgba(255, 68, 85, 0.3),
-                0 2px 4px rgba(0, 0, 0, 0.8);
-            line-height: 1.4;
+            text-shadow: 0 0 20px rgba(255,68,85,0.3), 0 2px 4px rgba(0,0,0,0.8);
             pointer-events: none;
+            flex-wrap: wrap;
         }
-
         .pantalla-contenido.ejercicio .estado-salud {
             color: #ff8800;
-            text-shadow: 0 0 25px rgba(255, 136, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 25px rgba(255,136,0,0.35), 0 2px 4px rgba(0,0,0,0.8);
         }
-
         .pantalla-contenido.recuperacion .estado-salud {
             color: #ff6b9d;
-            text-shadow: 0 0 20px rgba(255, 68, 85, 0.3), 0 2px 4px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 20px rgba(255,68,85,0.3), 0 2px 4px rgba(0,0,0,0.8);
+        }
+        .estado-indicador {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #44ff88;
+            box-shadow: 0 0 20px rgba(68,255,136,0.4), 0 0 40px rgba(68,255,136,0.15);
+            animation: pulsoIndicador 1.5s infinite;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+        .pantalla-contenido.ejercicio .estado-indicador {
+            background: #ff6600;
+            box-shadow: 0 0 25px rgba(255,102,0,0.5), 0 0 50px rgba(255,102,0,0.15);
+            animation-duration: 0.5s;
+        }
+        .pantalla-contenido.recuperacion .estado-indicador {
+            background: #ff6b9d;
+            box-shadow: 0 0 20px rgba(255,68,85,0.4), 0 0 40px rgba(255,68,85,0.15);
+            animation-duration: 1s;
+        }
+        @keyframes pulsoIndicador {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
         }
 
-        /* ============================================ */
-        /* LISTA DE CARTAS */
-        /* ============================================ */
+        /* ---- lista cartas ---- */
         .lista-cartas {
             display: flex;
-            flex-direction: column;
-            gap: 3px;
-            margin-top: 4px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            margin-top: 2px;
             pointer-events: none;
             opacity: 0;
             max-height: 0;
             overflow: hidden;
-            transition: all 0.6s ease;
+            transition: all 0.5s ease;
+            justify-content: flex-start;
         }
-
         .lista-cartas.visible {
             opacity: 1;
-            max-height: 400px;
+            max-height: 180px;
             pointer-events: all;
+            padding: 4px 0 6px 0;
         }
-
         .item-carta {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
+            gap: 4px;
+            font-size: clamp(11px, 1.8vw, 13px);
             font-weight: 700;
-            padding: 3px 8px;
-            transition: all 0.5s ease;
+            padding: 4px 10px 4px 8px;
+            transition: all 0.4s ease;
             pointer-events: none;
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 8px;
+            background: rgba(0,0,0,0.25);
+            border-radius: 30px;
             backdrop-filter: blur(2px);
-            border: 1px solid rgba(255, 68, 85, 0.06);
+            border: 1px solid rgba(255,68,85,0.06);
+            white-space: nowrap;
         }
-
-        .item-carta .emoji { font-size: 14px; }
+        .item-carta .emoji { font-size: clamp(12px, 2vw, 16px); }
         .item-carta .texto {
-            color: #999999;
-            transition: color 0.5s ease;
-            font-size: 12px;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+            color: #999;
+            transition: color 0.4s ease;
+            font-size: clamp(10px, 1.6vw, 12px);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
         }
         .item-carta .estado-bloqueado {
-            color: #555555;
-            font-size: 10px;
+            color: #555;
+            font-size: clamp(8px, 1.4vw, 10px);
             font-weight: 600;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
         }
-        .item-carta .candado { font-size: 11px; color: #555555; }
-        .item-carta .nota-musical { font-size: 12px; opacity: 0.5; margin-left: 2px; }
+        .item-carta .candado { font-size: clamp(10px, 1.6vw, 12px); color: #555; }
+        .item-carta .nota-musical { font-size: clamp(10px, 1.6vw, 12px); opacity: 0.5; }
 
         .item-carta.desbloqueado .texto {
             color: #ff6b7a;
-            text-shadow: 0 0 15px rgba(255, 68, 85, 0.2), 0 1px 3px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 15px rgba(255,68,85,0.2), 0 1px 3px rgba(0,0,0,0.8);
         }
         .item-carta.desbloqueado .candado {
             color: #44ff88;
-            text-shadow: 0 0 12px rgba(68, 255, 136, 0.2);
+            text-shadow: 0 0 12px rgba(68,255,136,0.2);
         }
         .item-carta.desbloqueado .estado-bloqueado { display: none; }
         .item-carta.desbloqueado {
             cursor: pointer;
             pointer-events: all !important;
             transition: transform 0.2s ease;
-            border-color: rgba(255, 68, 85, 0.2);
-            background: rgba(255, 68, 85, 0.05);
+            border-color: rgba(255,68,85,0.2);
+            background: rgba(255,68,85,0.05);
         }
         .item-carta.desbloqueado:hover {
             transform: translateX(4px);
-            background: rgba(255, 68, 85, 0.1);
-            border-color: rgba(255, 68, 85, 0.3);
+            background: rgba(255,68,85,0.1);
+            border-color: rgba(255,68,85,0.3);
         }
 
-        /* ============================================ */
-        /* Visualizador gráfico */
-        /* ============================================ */
+        /* ---- visualizador gráfico ---- */
         .visualizador-grafico {
             flex: 1;
             position: relative;
@@ -477,13 +448,14 @@
             justify-content: center;
             align-items: center;
             pointer-events: none;
+            min-height: 120px;
+            margin: 4px 0;
         }
-
         .resplandor-organo {
             position: absolute;
-            width: 380px;
-            height: 380px;
-            background: radial-gradient(circle, rgba(255, 0, 40, 0.2) 0%, rgba(200, 0, 30, 0.06) 50%, rgba(0,0,0,0) 75%);
+            width: clamp(140px, 40vw, 380px);
+            height: clamp(140px, 40vw, 380px);
+            background: radial-gradient(circle, rgba(255,0,40,0.2) 0%, rgba(200,0,30,0.06) 50%, rgba(0,0,0,0) 75%);
             border-radius: 50%;
             z-index: 1;
             filter: blur(20px);
@@ -491,76 +463,60 @@
             transition: background 0.4s ease;
             pointer-events: none;
         }
-
         .pantalla-contenido.ejercicio .resplandor-organo {
-            background: radial-gradient(circle, rgba(255, 80, 0, 0.3) 0%, rgba(255, 50, 0, 0.1) 50%, rgba(0,0,0,0) 75%);
+            background: radial-gradient(circle, rgba(255,80,0,0.3) 0%, rgba(255,50,0,0.1) 50%, rgba(0,0,0,0) 75%);
             animation-duration: 0.6s;
         }
-
         .pantalla-contenido.recuperacion .resplandor-organo {
-            background: radial-gradient(circle, rgba(255, 68, 85, 0.2) 0%, rgba(255, 68, 85, 0.06) 50%, rgba(0,0,0,0) 75%);
+            background: radial-gradient(circle, rgba(255,68,85,0.2) 0%, rgba(255,68,85,0.06) 50%, rgba(0,0,0,0) 75%);
             animation-duration: 0.9s;
         }
-
         @keyframes auraLatido {
-            0%, 100% { transform: scale(1); opacity: 1; }
+            0%,100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.1); opacity: 0.8; }
         }
 
         .organo-corazon {
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            right: 120px;
+            position: relative;
+            width: clamp(100px, 28vw, 280px);
+            height: clamp(100px, 28vw, 280px);
             z-index: 20;
             opacity: 0.92;
             animation: organoLatido 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
             cursor: pointer;
             pointer-events: all !important;
             transition: transform 0.25s ease;
-            filter: drop-shadow(0 0 20px rgba(255, 0, 40, 0.25)) drop-shadow(0 0 40px rgba(255, 0, 40, 0.08));
+            filter: drop-shadow(0 0 20px rgba(255,0,40,0.25)) drop-shadow(0 0 40px rgba(255,0,40,0.08));
+            flex-shrink: 0;
         }
-
+        .organo-corazon:hover { transform: scale(1.04); }
+        .organo-corazon:active { transform: scale(0.95); }
         .organo-corazon path {
-            stroke: rgba(255, 34, 68, 0.7) !important;
+            stroke: rgba(255,34,68,0.7) !important;
             stroke-width: 2.5 !important;
             transition: stroke 0.4s ease;
         }
         .organo-corazon path:first-child { fill: #cc0011; }
         .organo-corazon path:last-child { fill: url(#corazonGrad); opacity: 0.7; }
 
-        .organo-corazon:hover {
-            transform: scale(1.04);
-            filter: drop-shadow(0 0 30px rgba(255, 0, 40, 0.4)) drop-shadow(0 0 60px rgba(255, 0, 40, 0.15));
-        }
-        .organo-corazon:active { transform: scale(0.95); }
-
         .pantalla-contenido.ejercicio .organo-corazon {
             animation-duration: 0.55s;
-            filter: drop-shadow(0 0 25px rgba(255, 80, 0, 0.4)) drop-shadow(0 0 50px rgba(255, 50, 0, 0.15));
+            filter: drop-shadow(0 0 25px rgba(255,80,0,0.4)) drop-shadow(0 0 50px rgba(255,50,0,0.15));
         }
-        .pantalla-contenido.ejercicio .organo-corazon path {
-            stroke: rgba(255, 102, 0, 0.8) !important;
-        }
+        .pantalla-contenido.ejercicio .organo-corazon path { stroke: rgba(255,102,0,0.8) !important; }
         .pantalla-contenido.ejercicio .organo-corazon path:first-child { fill: #cc4400; }
-
         .pantalla-contenido.recuperacion .organo-corazon {
             animation-duration: 0.9s;
-            filter: drop-shadow(0 0 20px rgba(255, 68, 85, 0.3)) drop-shadow(0 0 40px rgba(255, 68, 85, 0.1));
+            filter: drop-shadow(0 0 20px rgba(255,68,85,0.3)) drop-shadow(0 0 40px rgba(255,68,85,0.1));
         }
-        .pantalla-contenido.recuperacion .organo-corazon path {
-            stroke: rgba(255, 68, 85, 0.7) !important;
-        }
+        .pantalla-contenido.recuperacion .organo-corazon path { stroke: rgba(255,68,85,0.7) !important; }
         .pantalla-contenido.recuperacion .organo-corazon path:first-child { fill: #cc4488; }
-
         @keyframes organoLatido {
-            0%, 100% { transform: scale(1); }
+            0%,100% { transform: scale(1); }
             50% { transform: scale(1.06); }
         }
 
-        /* ========================================== */
-        /* ECG */
-        /* ========================================== */
+        /* ---- ECG ---- */
         .capa-ecg {
             position: absolute;
             width: 100%;
@@ -570,10 +526,9 @@
             z-index: 5;
             pointer-events: none;
         }
-
         .ecg-linea-negra {
-            stroke: rgba(0, 0, 0, 0.5);
-            stroke-width: 10;
+            stroke: rgba(0,0,0,0.5);
+            stroke-width: 8;
             stroke-linecap: round;
             stroke-linejoin: round;
             fill: none;
@@ -581,313 +536,249 @@
             stroke-dashoffset: 1500;
             animation: correrEcg 1.2s linear infinite;
         }
-
         .ecg-linea-roja {
             stroke: #ff2244;
-            stroke-width: 4;
+            stroke-width: 3.5;
             stroke-linecap: round;
             stroke-linejoin: round;
             fill: none;
-            filter: drop-shadow(0 0 8px rgba(255, 0, 34, 0.4)) drop-shadow(0 0 20px rgba(255, 0, 34, 0.15));
+            filter: drop-shadow(0 0 8px rgba(255,0,34,0.4)) drop-shadow(0 0 20px rgba(255,0,34,0.15));
             stroke-dasharray: 1500;
             stroke-dashoffset: 1500;
             animation: correrEcg 1.2s linear infinite;
             transition: stroke 0.4s ease;
         }
-
         .pantalla-contenido.ejercicio .ecg-linea-roja {
             stroke: #ff6600;
-            filter: drop-shadow(0 0 10px rgba(255, 68, 0, 0.4)) drop-shadow(0 0 25px rgba(255, 68, 0, 0.15));
+            filter: drop-shadow(0 0 10px rgba(255,68,0,0.4)) drop-shadow(0 0 25px rgba(255,68,0,0.15));
             animation-duration: 0.55s;
         }
-
         .pantalla-contenido.recuperacion .ecg-linea-roja {
             stroke: #ff6b9d;
-            filter: drop-shadow(0 0 8px rgba(255, 68, 85, 0.35)) drop-shadow(0 0 20px rgba(255, 68, 85, 0.12));
+            filter: drop-shadow(0 0 8px rgba(255,68,85,0.35)) drop-shadow(0 0 20px rgba(255,68,85,0.12));
             animation-duration: 0.9s;
         }
-
         .pantalla-contenido.ejercicio .ecg-linea-negra,
-        .pantalla-contenido.recuperacion .ecg-linea-negra {
-            animation-duration: inherit;
-        }
-
+        .pantalla-contenido.recuperacion .ecg-linea-negra { animation-duration: inherit; }
         @keyframes correrEcg {
             0% { stroke-dashoffset: 1500; }
             100% { stroke-dashoffset: 0; }
         }
 
-        /* Cronómetro */
+        /* ---- cronómetro y mensajes ---- */
         .cronometro {
             position: absolute;
-            right: 40px;
-            bottom: 25px;
+            right: 12px;
+            bottom: 10px;
             text-align: right;
             z-index: 10;
             pointer-events: none;
         }
         .tiempo-num {
             color: #ff6b7a;
-            font-size: 26px;
+            font-size: clamp(18px, 4vw, 28px);
             font-weight: 700;
             letter-spacing: 1px;
-            text-shadow: 
-                0 0 20px rgba(255, 68, 85, 0.25),
-                0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 20px rgba(255,68,85,0.25), 0 2px 4px rgba(0,0,0,0.7);
         }
         .tiempo-label {
             color: #aa6677;
-            font-size: 11px;
+            font-size: clamp(8px, 1.6vw, 11px);
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-top: 2px;
             font-weight: 700;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
         }
-
         .mensaje-interaccion {
             position: absolute;
-            bottom: 110px;
-            right: 40px;
+            bottom: 60px;
+            right: 12px;
             color: #aa6677;
-            font-size: 13px;
-            letter-spacing: 0.5px;
+            font-size: clamp(10px, 1.8vw, 13px);
+            letter-spacing: 0.3px;
             opacity: 0.75;
-            transition: opacity 0.3s;
             z-index: 10;
             font-weight: 700;
             pointer-events: none;
-            text-shadow: 
-                0 0 15px rgba(255, 68, 85, 0.15),
-                0 2px 4px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 0 15px rgba(255,68,85,0.15), 0 2px 4px rgba(0,0,0,0.7);
+            max-width: 140px;
+            text-align: right;
+            line-height: 1.3;
         }
 
-        .estado-indicador {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #44ff88;
-            box-shadow: 0 0 20px rgba(68, 255, 136, 0.4), 0 0 40px rgba(68, 255, 136, 0.15);
-            animation: pulsoIndicador 1.5s infinite;
-            flex-shrink: 0;
+        .indicador-musica {
+            position: absolute;
+            bottom: 80px;
+            right: 16px;
+            z-index: 15;
+            color: rgba(255,107,122,0.3);
+            font-size: 14px;
             pointer-events: none;
+            animation: pulsoMusica 1.5s ease-in-out infinite;
+            display: none;
+        }
+        .indicador-musica.activo { display: block; }
+        @keyframes pulsoMusica {
+            0%,100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
         }
 
-        .pantalla-contenido.ejercicio .estado-indicador {
-            background: #ff6600;
-            box-shadow: 0 0 25px rgba(255, 102, 0, 0.5), 0 0 50px rgba(255, 102, 0, 0.15);
-            animation-duration: 0.5s;
-        }
-
-        .pantalla-contenido.recuperacion .estado-indicador {
-            background: #ff6b9d;
-            box-shadow: 0 0 20px rgba(255, 68, 85, 0.4), 0 0 40px rgba(255, 68, 85, 0.15);
-            animation-duration: 1s;
-        }
-
-        @keyframes pulsoIndicador {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.7); }
-        }
-
-        /* ============================================ */
-        /* CARTA DE AMOR - OVERLAY */
-        /* ============================================ */
+        /* ---- carta overlay ---- */
         .carta-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
+            inset: 0;
+            background: rgba(0,0,0,0.85);
             z-index: 100;
             display: none;
             justify-content: center;
             align-items: center;
             border-radius: 20px;
-            animation: fadeInCarta 0.8s ease;
+            animation: fadeInCarta 0.6s ease;
             backdrop-filter: blur(8px);
             pointer-events: all !important;
             cursor: default;
+            padding: 16px;
         }
-
         .carta-overlay.mostrar { display: flex; }
-
         @keyframes fadeInCarta {
-            0% { opacity: 0; transform: scale(0.9); }
+            0% { opacity: 0; transform: scale(0.92); }
             100% { opacity: 1; transform: scale(1); }
         }
-
         .carta-contenido {
             background: linear-gradient(145deg, #1a0808, #2a0a0a);
             border: 2px solid #ff4455;
-            border-radius: 24px;
-            padding: 35px 40px;
-            max-width: 550px;
-            width: 90%;
+            border-radius: 28px;
+            padding: 28px 20px;
+            max-width: 480px;
+            width: 100%;
             text-align: center;
-            box-shadow: 0 0 60px rgba(255, 68, 85, 0.3), inset 0 0 60px rgba(255, 68, 85, 0.05);
-            position: relative;
+            box-shadow: 0 0 60px rgba(255,68,85,0.3), inset 0 0 60px rgba(255,68,85,0.05);
             animation: latidoCarta 2s ease-in-out infinite;
             pointer-events: all !important;
             cursor: default;
         }
-
         @keyframes latidoCarta {
-            0%, 100% { transform: scale(1); }
+            0%,100% { transform: scale(1); }
             50% { transform: scale(1.01); }
         }
-
         .carta-corazon {
-            font-size: 36px;
+            font-size: 32px;
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             animation: flotarCorazonCarta 2s ease-in-out infinite;
         }
-
         @keyframes flotarCorazonCarta {
-            0%, 100% { transform: translateY(0) scale(1); }
+            0%,100% { transform: translateY(0) scale(1); }
             50% { transform: translateY(-5px) scale(1.1); }
         }
-
         .carta-titulo {
             color: #ff4455;
-            font-size: 19px;
+            font-size: clamp(16px, 3.5vw, 20px);
             font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-            text-shadow: 0 0 30px rgba(255, 68, 85, 0.3);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(255,68,85,0.3);
             pointer-events: none;
         }
-
         .carta-texto {
             color: #ffccd0;
-            font-size: 16px;
-            line-height: 1.8;
+            font-size: clamp(14px, 2.8vw, 17px);
+            line-height: 1.6;
             font-weight: 500;
             font-style: italic;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
             pointer-events: none;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
-
-        .carta-texto::before {
-            content: '"';
-            color: #ff4455;
-            font-size: 26px;
-            font-style: normal;
-        }
-
-        .carta-texto::after {
-            content: '"';
-            color: #ff4455;
-            font-size: 26px;
-            font-style: normal;
-        }
-
+        .carta-texto::before { content: '"'; color: #ff4455; font-size: 24px; font-style: normal; }
+        .carta-texto::after { content: '"'; color: #ff4455; font-size: 24px; font-style: normal; }
         .carta-tiempo {
             color: #884455;
-            font-size: 12px;
-            margin-top: 15px;
+            font-size: clamp(11px, 1.8vw, 13px);
+            margin-top: 12px;
             letter-spacing: 1px;
             font-weight: 700;
             border-top: 1px solid #2a1010;
-            padding-top: 12px;
+            padding-top: 10px;
             pointer-events: none;
         }
-
+        .carta-estado {
+            color: #884455;
+            font-size: clamp(10px, 1.6vw, 12px);
+            margin-top: 4px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            pointer-events: none;
+            opacity: 0.7;
+        }
         .carta-cerrar {
-            margin-top: 15px;
+            margin-top: 14px;
             color: #ff6b7a;
-            font-size: 13px;
+            font-size: clamp(12px, 2vw, 14px);
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             letter-spacing: 1px;
-            padding: 7px 22px;
+            padding: 8px 22px;
             border: 1px solid #ff4455;
             border-radius: 30px;
             display: inline-block;
             background: transparent;
             pointer-events: all !important;
         }
-
         .carta-cerrar:hover {
             background: #ff4455;
             color: #0a0a0a;
-            box-shadow: 0 0 30px rgba(255, 68, 85, 0.3);
+            box-shadow: 0 0 30px rgba(255,68,85,0.3);
         }
 
-        .carta-estado {
-            color: #884455;
-            font-size: 12px;
-            margin-top: 8px;
-            letter-spacing: 1px;
-            font-weight: 700;
-            pointer-events: none;
-            opacity: 0.7;
+        /* ----- ajustes extra responsivos ----- */
+        @media (max-width: 640px) {
+            .pantalla-marco { padding: 8px; border-width: 6px; border-radius: 24px; }
+            .pantalla-contenido { border-radius: 16px; min-height: 440px; }
+            .panel-central { padding: 2px 4px; }
+            .columna-datos { padding: 2px 0; }
+            .lista-cartas { gap: 4px; }
+            .item-carta { padding: 3px 8px; }
+            .mensaje-interaccion { display: none; }
+            .cronometro { right: 8px; bottom: 6px; }
+            .btn-direccion { bottom: 70px; left: 12px; padding: 4px 12px; font-size: 10px; }
+            .carta-contenido { padding: 20px 14px; }
+            .organo-corazon { width: clamp(80px, 30vw, 140px); height: clamp(80px, 30vw, 140px); }
         }
 
-        /* ========================================== */
-        /* OCULTAR/MOSTRAR FONDOS */
-        /* ========================================== */
-        .fondo-morado,
-        .fondo-lluvia,
-        .fondo-azul { display: none; }
-
-        .pantalla-contenido.reposo .fondo-morado { display: block; }
-        .pantalla-contenido.ejercicio .fondo-lluvia { display: block; }
-        .pantalla-contenido.recuperacion .fondo-azul { display: block; }
-        .pantalla-contenido.ejercicio .btn-direccion { display: block; }
-
-        /* ========================================== */
-        /* INDICADOR DE MÚSICA */
-        /* ========================================== */
-        .indicador-musica {
-            position: absolute;
-            bottom: 110px;
-            right: 45px;
-            z-index: 15;
-            color: rgba(255, 107, 122, 0.3);
-            font-size: 14px;
-            pointer-events: none;
-            animation: pulsoMusica 1.5s ease-in-out infinite;
-            display: none;
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .pantalla-marco { padding: 14px; }
+            .panel-central { flex-direction: row; flex-wrap: wrap; }
+            .columna-datos { width: 50%; }
+            .visualizador-grafico { width: 50%; }
         }
 
-        .indicador-musica.activo { display: block; }
-
-        @keyframes pulsoMusica {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.1); }
+        @media (min-width: 1025px) {
+            .panel-central { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; }
+            .columna-datos { width: 40%; padding-right: 16px; }
+            .visualizador-grafico { width: 60%; }
+            .mensaje-interaccion { display: block; }
         }
     </style>
 </head>
 <body>
     <div class="pantalla-marco">
         <div class="pantalla-contenido" id="pantalla">
-            <!-- FONDOS -->
+            <!-- fondos -->
             <div class="fondo-morado"></div>
             <div class="fondo-lluvia direccion-frente" id="fondoLluvia"></div>
             <div class="fondo-azul">
-                <div class="nube">☁️</div>
-                <div class="nube">☁️</div>
-                <div class="nube">☁️</div>
-                <div class="nube">☁️</div>
-                <div class="nube">☁️</div>
-                <div class="estrella">✦</div>
-                <div class="estrella">✦</div>
-                <div class="estrella">✦</div>
-                <div class="estrella">✦</div>
-                <div class="estrella">✦</div>
+                <div class="nube">☁️</div><div class="nube">☁️</div><div class="nube">☁️</div>
+                <div class="nube">☁️</div><div class="nube">☁️</div>
+                <div class="estrella">✦</div><div class="estrella">✦</div><div class="estrella">✦</div>
+                <div class="estrella">✦</div><div class="estrella">✦</div>
             </div>
 
             <button class="btn-direccion" id="btnDireccion">
                 <span class="icono-dir">⬇️</span> Cambiar dirección
             </button>
 
-            <!-- CONTENIDO PRINCIPAL -->
             <div class="contenido-principal">
                 <div class="header">
                     <div class="titulo-principal">✨ Pulsómetro de mi Corazón ❤️</div>
@@ -912,21 +803,21 @@
                                 <span class="texto">Carta 1:00</span>
                                 <span class="nota-musical">🎵</span>
                                 <span class="candado">🔒</span>
-                                <span class="estado-bloqueado">⏳ Se desbloquea en 1:00</span>
+                                <span class="estado-bloqueado">⏳ 1:00</span>
                             </div>
                             <div class="item-carta" id="cartaItem2" onclick="abrirCarta('2:00')">
                                 <span class="emoji">🏠</span>
                                 <span class="texto">Carta 2:00</span>
                                 <span class="nota-musical">🎵</span>
                                 <span class="candado">🔒</span>
-                                <span class="estado-bloqueado">⏳ Se desbloquea en 2:00</span>
+                                <span class="estado-bloqueado">⏳ 2:00</span>
                             </div>
                             <div class="item-carta" id="cartaItem3" onclick="abrirCarta('3:00')">
                                 <span class="emoji">🌙</span>
                                 <span class="texto">Carta 3:00</span>
                                 <span class="nota-musical">🎵</span>
                                 <span class="candado">🔒</span>
-                                <span class="estado-bloqueado">⏳ Se desbloquea en 3:00</span>
+                                <span class="estado-bloqueado">⏳ 3:00</span>
                             </div>
                         </div>
                     </div>
@@ -936,12 +827,10 @@
                         <svg class="organo-corazon" id="corazonClick" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                             <path d="M50 85 C25 65 5 50 5 30 C5 15 20 5 35 10 C40 12 45 18 50 25 C55 18 60 12 65 10 C80 5 95 15 95 30 C95 50 75 65 50 85Z" fill="#cc0011"/>
                             <path d="M50 85 C25 65 5 50 5 30 C5 15 20 5 35 10 C40 12 45 18 50 25 C55 18 60 12 65 10 C80 5 95 15 95 30 C95 50 75 65 50 85Z" fill="url(#corazonGrad)" opacity="0.7"/>
-                            <defs>
-                                <radialGradient id="corazonGrad" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#ff3355"/>
-                                    <stop offset="100%" stop-color="#990011"/>
-                                </radialGradient>
-                            </defs>
+                            <defs><radialGradient id="corazonGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ff3355"/>
+                                <stop offset="100%" stop-color="#990011"/>
+                            </radialGradient></defs>
                         </svg>
                         <svg class="capa-ecg" viewBox="0 0 1024 450" preserveAspectRatio="none">
                             <polyline class="ecg-linea-negra" points="0,225 50,225 80,100 110,350 140,225 180,225 210,200 220,140 230,100 240,140 250,200 270,225 320,225 350,200 360,140 370,100 380,140 390,200 410,225 450,225 480,100 510,350 540,225 580,225 610,200 620,140 630,100 640,140 650,200 670,225 720,225 750,200 760,140 770,100 780,140 790,200 810,225 850,225 880,100 910,350 940,225 1024,225"/>
@@ -957,7 +846,7 @@
                 </div>
             </div>
 
-            <!-- CARTA OVERLAY -->
+            <!-- carta overlay -->
             <div class="carta-overlay" id="cartaOverlay">
                 <div class="carta-contenido" id="cartaContenido">
                     <span class="carta-corazon">❤️</span>
@@ -973,23 +862,13 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- AUDIOS -->
-    <!-- ========================================== -->
-    <audio id="audioNormal" loop>
-        <source src="audio3.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="audioAcelerado" loop>
-        <source src="audio1.wav" type="audio/wav">
-    </audio>
-    <audio id="audioSonando" loop>
-        <source src="audio2.mp3" type="audio/mpeg">
-    </audio>
+    <!-- audio -->
+    <audio id="audioNormal" loop><source src="audio3.mp3" type="audio/mpeg"></audio>
+    <audio id="audioAcelerado" loop><source src="audio1.wav" type="audio/wav"></audio>
+    <audio id="audioSonando" loop><source src="audio2.mp3" type="audio/mpeg"></audio>
 
     <script>
-        // ==========================================
-        // ESTADOS DEL PULSÓMETRO
-        // ==========================================
+        // ===== estados =====
         const ESTADOS = {
             REPOSO: {
                 nombre: '💕 Cuando estoy en mi casita',
@@ -1017,51 +896,21 @@
             }
         };
 
-        // ==========================================
-        // MENSAJES PERSONALIZADOS
-        // ==========================================
         const MENSAJES = {
             'REPOSO': {
-                '1:00': {
-                    titulo: '💌 Jugar contigo',
-                    texto: 'Cuando juego contigo me pones el mundo al revés, porque haces que hasta el juego más simple se convierta en mi parte favorita del día.'
-                },
-                '2:00': {
-                    titulo: '✍️ Escribirte',
-                    texto: 'Cuando te escribo solo pienso en que cada mensaje es una excusa para recordarte que eres la persona más importante de mi mundo.'
-                },
-                '3:00': {
-                    titulo: '🎁 Crear para ti',
-                    texto: 'Crear detalles para ti significa entregarte un pedacito de mi tiempo y de mi corazón, para recordarte lo especial que eres para mí.'
-                }
+                '1:00': { titulo: '💌 Jugar contigo', texto: 'Cuando juego contigo me pones el mundo al revés, porque haces que hasta el juego más simple se convierta en mi parte favorita del día.' },
+                '2:00': { titulo: '✍️ Escribirte', texto: 'Cuando te escribo solo pienso en que cada mensaje es una excusa para recordarte que eres la persona más importante de mi mundo.' },
+                '3:00': { titulo: '🎁 Crear para ti', texto: 'Crear detalles para ti significa entregarte un pedacito de mi tiempo y de mi corazón, para recordarte lo especial que eres para mí.' }
             },
             'EJERCICIO': {
-                '1:00': {
-                    titulo: '💓 Cuando me escribes',
-                    texto: 'Cuando me escribes, me das ese brinquito en el corazón que me recuerda lo mucho que me gustas y lo loco que me tienes.'
-                },
-                '2:00': {
-                    titulo: '⏳ Tiempo juntos',
-                    texto: 'Y que nunca falte el tiempo para estar juntos, porque a tu lado es donde encuentro mi paz y mi felicidad entera.'
-                },
-                '3:00': {
-                    titulo: '🌸 Florece el alma',
-                    texto: 'Donde florece el alma es en cada pequeño detalle que compartimos, porque contigo la vida se llena de colores que antes no veía.'
-                }
+                '1:00': { titulo: '💓 Cuando me escribes', texto: 'Cuando me escribes, me das ese brinquito en el corazón que me recuerda lo mucho que me gustas y lo loco que me tienes.' },
+                '2:00': { titulo: '⏳ Tiempo juntos', texto: 'Y que nunca falte el tiempo para estar juntos, porque a tu lado es donde encuentro mi paz y mi felicidad entera.' },
+                '3:00': { titulo: '🌸 Florece el alma', texto: 'Donde florece el alma es en cada pequeño detalle que compartimos, porque contigo la vida se llena de colores que antes no veía.' }
             },
             'RECUPERACION': {
-                '1:00': {
-                    titulo: '💌 Mi corazón te llama',
-                    texto: 'El ritmo de mi corazón es como el eco de tu nombre, latiendo con fuerza cada vez que te pienso y calmándose solo cuando te tengo cerca.'
-                },
-                '2:00': {
-                    titulo: '🏠 Mi hogar eres tú',
-                    texto: 'Mi casita me hace recordar que el verdadero hogar no tiene cuatro paredes, sino tu sonrisa y tus abrazos. Donde estés tú, ahí es donde quiero estar.'
-                },
-                '3:00': {
-                    titulo: '🌙 Hasta soñar contigo',
-                    texto: 'Es hora de despedirme, debo dormir, pero me voy feliz porque sé que te voy a encontrar en mis sueños. Descansa mi niña ❤️'
-                }
+                '1:00': { titulo: '💌 Mi corazón te llama', texto: 'El ritmo de mi corazón es como el eco de tu nombre, latiendo con fuerza cada vez que te pienso y calmándose solo cuando te tengo cerca.' },
+                '2:00': { titulo: '🏠 Mi hogar eres tú', texto: 'Mi casita me hace recordar que el verdadero hogar no tiene cuatro paredes, sino tu sonrisa y tus abrazos. Donde estés tú, ahí es donde quiero estar.' },
+                '3:00': { titulo: '🌙 Hasta soñar contigo', texto: 'Es hora de despedirme, debo dormir, pero me voy feliz porque sé que te voy a encontrar en mis sueños. Descansa mi niña ❤️' }
             }
         };
 
@@ -1075,9 +924,7 @@
         const iconosDir = ['⬇️', '↙️', '↘️'];
         let cartasDesbloqueadas = { '1:00': false, '2:00': false, '3:00': false };
 
-        // ==========================================
-        // ELEMENTOS DOM
-        // ==========================================
+        // DOM
         const pantalla = document.getElementById('pantalla');
         const corazonClick = document.getElementById('corazonClick');
         const bpmDisplay = document.getElementById('bpmDisplay');
@@ -1088,10 +935,7 @@
         const fondoLluvia = document.getElementById('fondoLluvia');
         const btnDireccion = document.getElementById('btnDireccion');
         const listaCartas = document.getElementById('listaCartas');
-        const cartaItem1 = document.getElementById('cartaItem1');
-        const cartaItem2 = document.getElementById('cartaItem2');
-        const cartaItem3 = document.getElementById('cartaItem3');
-        const itemsCartas = [cartaItem1, cartaItem2, cartaItem3];
+        const itemsCartas = [document.getElementById('cartaItem1'), document.getElementById('cartaItem2'), document.getElementById('cartaItem3')];
         const cartaOverlay = document.getElementById('cartaOverlay');
         const cartaTitulo = document.getElementById('cartaTitulo');
         const cartaTexto = document.getElementById('cartaTexto');
@@ -1099,83 +943,50 @@
         const cartaEstado = document.getElementById('cartaEstado');
         const cartaCerrar = document.getElementById('cartaCerrar');
 
-        // ==========================================
-        // ELEMENTOS DE AUDIO
-        // ==========================================
         const audioNormal = document.getElementById('audioNormal');
         const audioAcelerado = document.getElementById('audioAcelerado');
         const audioSonando = document.getElementById('audioSonando');
 
-        // ==========================================
-        // FUNCIONES DE MÚSICA
-        // ==========================================
+        // ===== funciones =====
         function reproducirMusica(estadoKey) {
-            audioNormal.pause();
-            audioAcelerado.pause();
-            audioSonando.pause();
-            audioNormal.currentTime = 0;
-            audioAcelerado.currentTime = 0;
-            audioSonando.currentTime = 0;
-
-            let audioSeleccionado = null;
-            if (estadoKey === 'REPOSO') audioSeleccionado = audioNormal;
-            else if (estadoKey === 'EJERCICIO') audioSeleccionado = audioAcelerado;
-            else if (estadoKey === 'RECUPERACION') audioSeleccionado = audioSonando;
-
-            if (audioSeleccionado) {
-                audioSeleccionado.loop = true;
-                audioSeleccionado.play().catch(() => {});
-            }
+            audioNormal.pause(); audioAcelerado.pause(); audioSonando.pause();
+            audioNormal.currentTime = 0; audioAcelerado.currentTime = 0; audioSonando.currentTime = 0;
+            let audio = null;
+            if (estadoKey === 'REPOSO') audio = audioNormal;
+            else if (estadoKey === 'EJERCICIO') audio = audioAcelerado;
+            else if (estadoKey === 'RECUPERACION') audio = audioSonando;
+            if (audio) { audio.loop = true; audio.play().catch(()=>{}); }
         }
 
-        function detenerTodasMusicas() {
-            audioNormal.pause();
-            audioAcelerado.pause();
-            audioSonando.pause();
-            audioNormal.currentTime = 0;
-            audioAcelerado.currentTime = 0;
-            audioSonando.currentTime = 0;
-        }
-
-        // ==========================================
-        // GENERAR CORAZONES PARA LLUVIA
-        // ==========================================
         function generarCorazones() {
-            const emojis = ['❤️', '💕', '💗', '💖', '♥️'];
-            for (let i = 0; i < 25; i++) {
+            const emojis = ['❤️','💕','💗','💖','♥️'];
+            for (let i=0; i<22; i++) {
                 const span = document.createElement('span');
                 span.className = 'corazon-lluvia';
-                span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                span.style.left = Math.random() * 100 + '%';
-                span.style.fontSize = (Math.random() * 20 + 16) + 'px';
-                span.style.animationDelay = (Math.random() * 3) + 's';
-                span.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+                span.style.left = Math.random()*100+'%';
+                span.style.fontSize = (Math.random()*18+14)+'px';
+                span.style.animationDelay = (Math.random()*3)+'s';
+                span.style.animationDuration = (Math.random()*2+2.5)+'s';
                 fondoLluvia.appendChild(span);
             }
         }
 
-        // ==========================================
-        // CAMBIAR DIRECCIÓN DE LLUVIA
-        // ==========================================
         function cambiarDireccion() {
-            direccionLluvia = (direccionLluvia + 1) % direcciones.length;
-            fondoLluvia.className = 'fondo-lluvia ' + direcciones[direccionLluvia];
+            direccionLluvia = (direccionLluvia+1)%direcciones.length;
+            fondoLluvia.className = 'fondo-lluvia '+direcciones[direccionLluvia];
             btnDireccion.innerHTML = `<span class="icono-dir">${iconosDir[direccionLluvia]}</span> Cambiar dirección`;
         }
-
         btnDireccion.addEventListener('click', cambiarDireccion);
 
-        // ==========================================
-        // FUNCIONES DE CARTAS
-        // ==========================================
         function reiniciarCartas() {
-            cartasDesbloqueadas = { '1:00': false, '2:00': false, '3:00': false };
-            itemsCartas.forEach((item) => {
+            cartasDesbloqueadas = {'1:00':false,'2:00':false,'3:00':false};
+            itemsCartas.forEach((item,i)=>{
                 item.classList.remove('desbloqueado');
                 const candado = item.querySelector('.candado');
-                if (candado) candado.textContent = '🔒';
-                const bloqueadoText = item.querySelector('.estado-bloqueado');
-                if (bloqueadoText) bloqueadoText.style.display = 'inline';
+                if(candado) candado.textContent = '🔒';
+                const bloqueado = item.querySelector('.estado-bloqueado');
+                if(bloqueado) bloqueado.style.display = 'inline';
             });
         }
 
@@ -1186,7 +997,6 @@
             const mensaje = mensajesEstado[tiempoKey];
             if (!mensaje) return;
             const estadoInfo = ESTADOS[estadoActual];
-
             cartaMostrandose = true;
             cartaTitulo.textContent = mensaje.titulo;
             cartaTexto.textContent = mensaje.texto;
@@ -1199,57 +1009,39 @@
             cartaOverlay.classList.remove('mostrar');
             cartaMostrandose = false;
         }
+        cartaCerrar.addEventListener('click', (e)=>{ e.stopPropagation(); cerrarCarta(); });
 
-        cartaCerrar.addEventListener('click', function(e) {
-            e.stopPropagation();
-            cerrarCarta();
-        });
-
-        // ==========================================
-        // VERIFICAR DESBLOQUEO DE CARTAS
-        // ==========================================
         function verificarDesbloqueo() {
-            const minutos = Math.floor(segundos / 60);
-            const segs = segundos % 60;
-            const tiempoStr = `${minutos.toString().padStart(2, '0')}:${segs.toString().padStart(2, '0')}`;
-
-            for (let i = 0; i < TIEMPOS_CARTAS.length; i++) {
-                const tiempoKey = TIEMPOS_CARTAS[i];
-                if (!cartasDesbloqueadas[tiempoKey]) {
-                    if (compararTiempos(tiempoStr, tiempoKey) >= 0) {
-                        cartasDesbloqueadas[tiempoKey] = true;
+            const mins = Math.floor(segundos/60);
+            const secs = segundos%60;
+            const tiempoStr = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            TIEMPOS_CARTAS.forEach((key,i)=>{
+                if(!cartasDesbloqueadas[key]){
+                    if(compararTiempos(tiempoStr,key)>=0){
+                        cartasDesbloqueadas[key]=true;
                         const item = itemsCartas[i];
                         item.classList.add('desbloqueado');
                         const candado = item.querySelector('.candado');
-                        if (candado) candado.textContent = '🔓';
-                        const bloqueadoText = item.querySelector('.estado-bloqueado');
-                        if (bloqueadoText) bloqueadoText.style.display = 'none';
+                        if(candado) candado.textContent = '🔓';
+                        const bloqueado = item.querySelector('.estado-bloqueado');
+                        if(bloqueado) bloqueado.style.display = 'none';
                     }
                 }
-            }
+            });
         }
 
-        function compararTiempos(t1, t2) {
-            const [m1, s1] = t1.split(':').map(Number);
-            const [m2, s2] = t2.split(':').map(Number);
-            return (m1 * 60 + s1) - (m2 * 60 + s2);
+        function compararTiempos(t1,t2){
+            const [m1,s1]=t1.split(':').map(Number);
+            const [m2,s2]=t2.split(':').map(Number);
+            return (m1*60+s1)-(m2*60+s2);
         }
-
-        // ==========================================
-        // FUNCIONES PRINCIPALES
-        // ==========================================
 
         function cambiarEstado() {
             if (cartaMostrandose) return;
-            
-            const estados = ['REPOSO', 'EJERCICIO', 'RECUPERACION'];
-            const indexActual = estados.indexOf(estadoActual);
-            const siguienteIndex = (indexActual + 1) % estados.length;
-            estadoActual = estados[siguienteIndex];
-            
-            // REINICIAR CRONÓMETRO A 0
+            const estados = ['REPOSO','EJERCICIO','RECUPERACION'];
+            const idx = estados.indexOf(estadoActual);
+            estadoActual = estados[(idx+1)%estados.length];
             segundos = 0;
-            
             reiniciarCartas();
             actualizarDisplay();
             cerrarCarta();
@@ -1258,7 +1050,6 @@
 
         function actualizarDisplay() {
             const estado = ESTADOS[estadoActual];
-            
             pantalla.className = 'pantalla-contenido';
             if (estadoActual === 'REPOSO') {
                 pantalla.classList.add('reposo');
@@ -1270,101 +1061,78 @@
                 pantalla.classList.add('recuperacion');
                 btnDireccion.classList.remove('visible');
             }
-
             listaCartas.classList.add('visible');
-
             const bpmActual = parseInt(bpmDisplay.textContent);
-            const bpmNuevo = estado.bpm;
-            animarNumero(bpmDisplay, bpmActual, bpmNuevo, 500);
-
+            animarNumero(bpmDisplay, bpmActual, estado.bpm, 500);
             estadoDisplay.textContent = estado.nombre;
             estadoSaludTexto.textContent = estado.estado;
 
             if (estadoActual === 'EJERCICIO') {
-                resplandor.style.background = 'radial-gradient(circle, rgba(255, 80, 0, 0.3) 0%, rgba(255, 50, 0, 0.1) 50%, rgba(0,0,0,0) 75%)';
+                resplandor.style.background = 'radial-gradient(circle, rgba(255,80,0,0.3) 0%, rgba(255,50,0,0.1) 50%, rgba(0,0,0,0) 75%)';
             } else if (estadoActual === 'RECUPERACION') {
-                resplandor.style.background = 'radial-gradient(circle, rgba(255, 68, 85, 0.2) 0%, rgba(255, 68, 85, 0.06) 50%, rgba(0,0,0,0) 75%)';
+                resplandor.style.background = 'radial-gradient(circle, rgba(255,68,85,0.2) 0%, rgba(255,68,85,0.06) 50%, rgba(0,0,0,0) 75%)';
             } else {
-                resplandor.style.background = 'radial-gradient(circle, rgba(255, 0, 40, 0.2) 0%, rgba(200, 0, 30, 0.06) 50%, rgba(0,0,0,0) 75%)';
+                resplandor.style.background = 'radial-gradient(circle, rgba(255,0,40,0.2) 0%, rgba(200,0,30,0.06) 50%, rgba(0,0,0,0) 75%)';
             }
-
             actualizarCronometro();
             cerrarCarta();
         }
 
-        function animarNumero(elemento, inicio, fin, duracion) {
-            const diferencia = fin - inicio;
-            const inicioTiempo = performance.now();
-            
-            function actualizar(tiempoActual) {
-                const progreso = Math.min((tiempoActual - inicioTiempo) / duracion, 1);
-                const valor = Math.round(inicio + (diferencia * progreso));
-                elemento.textContent = valor;
-                if (progreso < 1) {
-                    requestAnimationFrame(actualizar);
-                }
+        function animarNumero(el, inicio, fin, duracion) {
+            const diff = fin - inicio;
+            const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start)/duracion,1);
+                el.textContent = Math.round(inicio + diff*p);
+                if(p<1) requestAnimationFrame(update);
             }
-            requestAnimationFrame(actualizar);
+            requestAnimationFrame(update);
         }
 
         function actualizarCronometro() {
-            const minutos = Math.floor(segundos / 60);
-            const segs = segundos % 60;
-            cronometroDisplay.textContent = `${minutos.toString().padStart(2, '0')}:${segs.toString().padStart(2, '0')}`;
+            const mins = Math.floor(segundos/60);
+            const secs = segundos%60;
+            cronometroDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
         }
 
-        // ==========================================
-        // EVENTOS
-        // ==========================================
+        // ===== eventos =====
+        corazonClick.addEventListener('click', (e)=>{ e.stopPropagation(); cambiarEstado(); });
 
-        corazonClick.addEventListener('click', function(e) {
-            e.stopPropagation();
-            cambiarEstado();
-        });
-
-        // ==========================================
-        // INICIALIZAR
-        // ==========================================
+        // ===== inicio =====
         generarCorazones();
         reiniciarCartas();
         actualizarDisplay();
         listaCartas.classList.add('visible');
         pantalla.classList.add('reposo');
 
-        // INICIAR CRONÓMETRO
-        intervaloCronometro = setInterval(() => {
+        intervaloCronometro = setInterval(()=>{
             segundos++;
             actualizarCronometro();
             verificarDesbloqueo();
         }, 1000);
 
-        // INICIAR MÚSICA AUTOMÁTICAMENTE
-        setTimeout(function() {
+        setTimeout(()=>{
             audioNormal.loop = true;
-            audioNormal.play().catch(function(error) {
-                document.addEventListener('click', function iniciarMusica() {
-                    audioNormal.play().catch(() => {});
-                    document.removeEventListener('click', iniciarMusica);
-                }, { once: true });
+            audioNormal.play().catch(()=>{
+                document.addEventListener('click', function iniciar(){
+                    audioNormal.play().catch(()=>{});
+                    document.removeEventListener('click', iniciar);
+                }, {once:true});
             });
         }, 500);
 
-        // MANEJAR FIN DE AUDIO (LOOP)
-        audioNormal.addEventListener('ended', function() {
-            if (estadoActual === 'REPOSO') { this.currentTime = 0; this.play().catch(() => {}); }
-        });
-        audioAcelerado.addEventListener('ended', function() {
-            if (estadoActual === 'EJERCICIO') { this.currentTime = 0; this.play().catch(() => {}); }
-        });
-        audioSonando.addEventListener('ended', function() {
-            if (estadoActual === 'RECUPERACION') { this.currentTime = 0; this.play().catch(() => {}); }
+        audioNormal.addEventListener('ended', function(){ if(estadoActual==='REPOSO'){ this.currentTime=0; this.play().catch(()=>{}); } });
+        audioAcelerado.addEventListener('ended', function(){ if(estadoActual==='EJERCICIO'){ this.currentTime=0; this.play().catch(()=>{}); } });
+        audioSonando.addEventListener('ended', function(){ if(estadoActual==='RECUPERACION'){ this.currentTime=0; this.play().catch(()=>{}); } });
+
+        window.addEventListener('beforeunload', ()=>{
+            if(intervaloCronometro) clearInterval(intervaloCronometro);
+            audioNormal.pause(); audioAcelerado.pause(); audioSonando.pause();
         });
 
-        // LIMPIAR AL CERRAR
-        window.addEventListener('beforeunload', function() {
-            if (intervaloCronometro) clearInterval(intervaloCronometro);
-            detenerTodasMusicas();
-        });
+        // Exponer funciones para onclick en cartas
+        window.abrirCarta = abrirCarta;
+        window.cerrarCarta = cerrarCarta;
     </script>
 </body>
 </html>
